@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPDS Académico | Gestor de Rendimiento Estudiantil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-aurora" aria-hidden="true"></div>
+
+<!-- PANTALLA DE LOGIN -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="brand" style="justify-content:center; margin-bottom:22px;">
+      <div class="brand-logo">US</div>
+      <div>
+        <h1>UPDS Académico</h1>
+        <span>Domingo Savio</span>
+      </div>
+    </div>
+
+    <form id="formAuth" class="auth-form">
+      <input type="email" id="authEmail" placeholder="Correo" required>
+      <input type="password" id="authPassword" placeholder="Contraseña (mín. 6 caracteres)" minlength="6" required>
+      <button type="submit" class="btn-primary" id="authSubmitBtn">Ingresar</button>
+    </form>
+
+    <p class="auth-toggle">
+      <span id="authToggleLabel">¿No tienes cuenta?</span>
+      <button type="button" id="authToggleBtn" class="link-btn">Regístrate</button>
+    </p>
+
+    <p id="authMsg" class="auth-msg" hidden></p>
+  </div>
+</div>
+
+<div class="app" id="appRoot" hidden>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">US</div>
+      <div>
+        <h1>UPDS Académico</h1>
+        <span>Domingo Savio</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-view="dashboard">
+        <span class="ico">◆</span> Panel general
+      </button>
+      <button class="nav-btn" data-view="materias">
+        <span class="ico">▤</span> Materias &amp; Notas
+      </button>
+      <button class="nav-btn" data-view="horario">
+        <span class="ico">▦</span> Horario semanal
+      </button>
+      <button class="nav-btn" data-view="pendientes">
+        <span class="ico">☑</span> Pendientes
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>Escala UPDS: 0 – 100</p>
+      <p>Nota de aprobación: <strong>51</strong></p>
+      <div id="sysBadge" class="sys-badge" hidden>
+        <span class="dot"></span>
+        <span id="sysBadgeText">Ejecutando en escritorio</span>
+      </div>
+      <div class="user-box">
+        <span id="userEmail" class="user-email"></span>
+        <button id="btnLogout" class="link-btn">Cerrar sesión</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <header class="view-header">
+        <h2>Panel general</h2>
+        <p>Resumen de tu rendimiento académico actual</p>
+      </header>
+
+      <div class="cards">
+        <div class="card stat" style="--d:0s">
+          <span class="stat-label">Promedio ponderado</span>
+          <span class="stat-value" id="statPromedio">--</span>
+          <span class="stat-sub" id="statPromedioEstado">Sin datos</span>
+        </div>
+        <div class="card stat" style="--d:.05s">
+          <span class="stat-label">Materias registradas</span>
+          <span class="stat-value" id="statMaterias">0</span>
+          <span class="stat-sub">activas este periodo</span>
+        </div>
+        <div class="card stat" style="--d:.1s">
+          <span class="stat-label">Pendientes activos</span>
+          <span class="stat-value" id="statPendientes">0</span>
+          <span class="stat-sub" id="statPendientesUrgentes">sin urgencias</span>
+        </div>
+        <div class="card stat" style="--d:.15s">
+          <span class="stat-label">Créditos en riesgo</span>
+          <span class="stat-value" id="statRiesgo">0</span>
+          <span class="stat-sub">materias bajo 51 pts</span>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <h3>Progreso por materia</h3>
+          <div id="dashBars" class="bars"></div>
+        </div>
+        <div class="card">
+          <h3>Próximos pendientes</h3>
+          <ul id="dashPendientes" class="mini-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIAS -->
+    <section id="view-materias" class="view">
+      <header class="view-header">
+        <h2>Materias &amp; Notas</h2>
+        <p>Registra tus materias, evaluaciones y ponderaciones para calcular tu promedio real</p>
+      </header>
+
+      <form id="formMateria" class="inline-form">
+        <input type="text" id="mNombre" placeholder="Nombre de la materia" required>
+        <input type="number" id="mCreditos" placeholder="Créditos" min="1" max="10" required>
+        <button type="submit" class="btn-primary">+ Agregar materia</button>
+      </form>
+
+      <div id="listaMaterias" class="materias-grid"></div>
+    </section>
+
+    <!-- HORARIO -->
+    <section id="view-horario" class="view">
+      <header class="view-header">
+        <h2>Horario semanal</h2>
+        <p>Organiza tus bloques de clase por día y hora</p>
+      </header>
+
+      <form id="formHorario" class="inline-form">
+        <select id="hDia" required>
+          <option value="Lunes">Lunes</option>
+          <option value="Martes">Martes</option>
+          <option value="Miércoles">Miércoles</option>
+          <option value="Jueves">Jueves</option>
+          <option value="Viernes">Viernes</option>
+          <option value="Sábado">Sábado</option>
+        </select>
+        <input type="time" id="hInicio" required>
+        <input type="time" id="hFin" required>
+        <input type="text" id="hMateria" placeholder="Materia / Aula" required>
+        <button type="submit" class="btn-primary">+ Agregar bloque</button>
+      </form>
+
+      <div id="horarioGrid" class="horario-grid"></div>
+    </section>
+
+    <!-- PENDIENTES -->
+    <section id="view-pendientes" class="view">
+      <header class="view-header">
+        <h2>Pendientes</h2>
+        <p>Tareas, entregas y exámenes por materia con fecha límite</p>
+      </header>
+
+      <form id="formPendiente" class="inline-form">
+        <input type="text" id="pTitulo" placeholder="Descripción" required>
+        <select id="pMateria"></select>
+        <input type="date" id="pFecha" required>
+        <select id="pPrioridad">
+          <option value="alta">Alta</option>
+          <option value="media" selected>Media</option>
+          <option value="baja">Baja</option>
+        </select>
+        <button type="submit" class="btn-primary">+ Agregar pendiente</button>
+      </form>
+
+      <div id="listaPendientes" class="pendientes-list"></div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

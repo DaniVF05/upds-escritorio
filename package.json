@@ -1,0 +1,26 @@
+{
+  "name": "upds-escritorio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Actividad 3 - Configurando el entorno de desarrollo: UPDS Académico como app de escritorio con Electron",
+  "author": "Daniel - UPDS",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.upds.academico",
+    "productName": "UPDS Académico",
+    "files": [
+      "app/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    }
+  }
+}
